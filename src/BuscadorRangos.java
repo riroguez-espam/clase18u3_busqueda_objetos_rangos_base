@@ -26,7 +26,24 @@ public class BuscadorRangos {
     // TODO 4: Implementar frontera derecha (ultima aparicion de objetivo en arreglo ordenado con repetidos).
     // Cuando datos[medio] == objetivo, guarda resultado = medio y sigue buscando a la derecha (inicio = medio + 1).
     public int ultimaAparicion(int[] datos, int objetivo) {
-        return -1;
+        int inicio = 0;
+        int fin = datos.length - 1;
+        int resultado = -1;
+
+        while (inicio <= fin) {
+            int medio = inicio + (fin - inicio) / 2;
+
+            if (datos[medio] == objetivo) {
+                resultado = medio;
+                inicio = medio + 1;
+            } else if (datos[medio] < objetivo) {
+                inicio = medio + 1;
+            } else {
+                fin = medio - 1;
+            }
+        }
+
+        return resultado;
     }
 
     public int contarOcurrencias(int[] datos, int objetivo) {
