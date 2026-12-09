@@ -5,6 +5,24 @@ public class BuscadorProductos {
     // TODO 1: Implementar busqueda binaria sobre catalogo ordenado por codigo usando compareTo().
     // Crea un objeto clave temporal con codigoObjetivo y retorna el indice encontrado o -1 si no existe.
     public int buscarPorCodigo(Producto[] catalogo, int codigoObjetivo) {
+        Producto clave = new Producto(codigoObjetivo, "", 0.0);
+        int inicio = 0;
+        int fin = catalogo.length - 1;
+
+        while (inicio <= fin) {
+            int medio = inicio + (fin - inicio) / 2;
+            int comparacion = catalogo[medio].compareTo(clave);
+
+            if (comparacion == 0) {
+                return medio;
+            }
+            if (comparacion < 0) {
+                inicio = medio + 1;
+            } else {
+                fin = medio - 1;
+            }
+        }
+
         return -1;
     }
 
