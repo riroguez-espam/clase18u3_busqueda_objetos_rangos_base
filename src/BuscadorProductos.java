@@ -29,6 +29,23 @@ public class BuscadorProductos {
     // TODO 2: Implementar busqueda binaria sobre catalogo ordenado usando comparador.compare(catalogo[medio], clave).
     // Retorna el indice encontrado o -1 si no existe.
     public int buscarConComparador(Producto[] catalogo, Producto clave, Comparator<Producto> comparador) {
+        int inicio = 0;
+        int fin = catalogo.length - 1;
+
+        while (inicio <= fin) {
+            int medio = inicio + (fin - inicio) / 2;
+            int comparacion = comparador.compare(catalogo[medio], clave);
+
+            if (comparacion == 0) {
+                return medio;
+            }
+            if (comparacion < 0) {
+                inicio = medio + 1;
+            } else {
+                fin = medio - 1;
+            }
+        }
+
         return -1;
     }
 }
